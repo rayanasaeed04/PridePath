@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pride Path</title>
+<meta name="claude:search" content="A youth resource website about finding 2SLGBTQ+ support in the Greater Toronto Area. It opens with a transit-style route map of five reviewed resources, ordered from easiest to hardest to access, followed by critical summaries, a comparison table, a guide to spotting unsafe resources and crisis contacts. Similar to a curated resource hub or school counselling page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and direct, written to a teenager
+   IDEA a transit route map: five supports as stations, ordered from easiest to reach to most steps to get in
+   PICTURE the route line across the first screen, one pride colour per station, wait and cost under each stop
+   COLOUR white ground, pale pink hero field, pale sky help band, pride colours only on the route and station dots
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT title across the top, route full width beneath; phone stacks and the route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#17121a,#f4eef6);--muted:light-dark(#574d5c,#bdb2c2);--pink:light-dark(#ffe1ec,#2b1825);--sky:light-dark(#d9f2fd,#11242c);--acc:light-dark(#b8114f,#ff79ab);--line:light-dark(#e7dde8,#3b2d3d);--card:light-dark(#ffffff,#1e1622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav .logo{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:conic-gradient(#e40303 0 20%,#ff8c00 0 40%,#f5c400 0 60%,#008026 0 80%,#732982 0)}
+nav a.l{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a.l:hover{color:var(--acc)}
+nav a.quizlink{background:var(--acc);color:#fff;padding:8px 14px;border-radius:999px;font-weight:700}
+nav a.quizlink:hover{color:#fff;opacity:.9}
+@media(max-width:1060px){nav a.l{font-size:14px}nav .wrap{gap:4px 14px}nav a.quizlink{padding:6px 12px}}
+@media(max-width:600px){nav a.l{font-size:14px}nav .wrap{gap:2px 14px}}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i aria-hidden="true"></i>Pride Path</a>
+<a class="l" href="#resources">Five Resources</a>
+<a class="l" href="#compare">Compare</a>
+<a class="l" href="#check">Stay Safe</a>
+<a class="l" href="#help">Help Now</a>
+<a class="l" href="#reflection">Critical Reflection</a>
+<a class="l quizlink" href="#find-your-step">Find Your Step</a>
+</div></nav>
+<main id="home">
+
+<style>
+.hero{background:var(--pink)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .lede{font-size:18px;margin:0}
+.hero .fig{min-height:290px}
+.hero .fig a{cursor:pointer}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hero .fig{min-height:520px}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+<div class="top">
+<h1>Pride Path: 2SLGBTQ+ Support in the GTA</h1>
+<p class="lede">Each step on the path below is a resource for 2SLGBTQ+ youth, sorted from easiest to access to those that need more steps, such as referrals or wait times. Click any step on the path to learn more.</p>
+</div>
+<div class="fig" id="route" role="img" aria-label="Route map of five resources from easiest to hardest to access: Egale Canada, online resource tool, no waitlist. Toronto Pflag, phone line open 9am to 9pm daily. Supporting Our Youth, drop in groups. Foria Clinic, about 6 to 8 weeks. CAMH Gender Identity Clinic, referral needed, about 8 months."></div>
+<p class="hint">Not sure where to start? <a href="#find-your-step">Take the Find Your Step quiz</a>.</p>
+</div></header>
+
+<style>
+.help{background:var(--sky)}
+.help .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px 40px;align-items:start}
+.help ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 28px}
+.help li strong{display:block;font-size:17px}
+.help li span{font-size:15px;color:var(--muted)}
+.num{white-space:nowrap;font-weight:700}
+@media(max-width:760px){.help .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="help band" id="help" aria-labelledby="help-h"><div class="wrap">
+<div><h2 id="help-h" style="font-size:28px;margin-bottom:8px">Need Someone Right Now?</h2>
+<p style="font-size:15px;margin:0">None of the five resources below are crisis services. If you are not safe, use one of these first.</p></div>
+<ul>
+<li><strong>Emergency: <span class="num">911</span></strong><span>If you or someone else is in immediate danger.</span></li>
+<li><strong>Suicide Crisis Helpline: <span class="num">9-8-8</span></strong><span>Call or text, any time, anywhere in Canada.</span></li>
+<li><strong>Kids Help Phone: <span class="num">1-800-668-6868</span></strong><span>Or text <span class="num">686868</span>. Free, 24/7, for young people.</span></li>
+<li><strong>LGBT YouthLine: text <span class="num">647-694-4275</span></strong><span>Peer support from 2SLGBTQ+ youth. Sunday to Friday, 4 to 9:30 pm.</span></li>
+</ul>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px}
+.about aside{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--card);align-self:start}
+.about aside h3{font-size:20px;margin-bottom:12px}
+.about aside ul{margin:0;padding-left:20px}
+.about aside li{margin-bottom:8px;font-size:16px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="about"><div class="wrap">
+<div>
+<h2>Why This Website Exists</h2>
+<p>If you search "LGBTQ support Toronto" you get thousands of results. Some are excellent. Some are out of date, some are aimed at adults, some quietly charge money, and a few are run by groups that want to change who you are. When you are already stressed, sorting through all of that is a lot to ask.</p>
+<p>This site is for 2SLGBTQ+ young people in the Greater Toronto Area, and for the friends, parents and teachers who want to back them up. The five resources here each do something different: one to learn and speak up, one for families, one for community, and two for gender affirming health care.</p>
+<p>This site is not here to tell you who you are or what to do about it. Its goal is to show what each option actually involves before you reach out: who it is for, what it costs, how long you will wait and what the catch is. Every resource has strengths and limits, and each review covers both. A link is only useful if you know whether it fits your situation.</p>
+<p>The path at the top starts with the resources you can use tonight without asking anyone, and ends with the ones that need a doctor's referral and months of patience. Starting on the left is almost always a good idea, even if you are headed further down the line.</p>
+</div>
+<aside>
+<h3>How Each One Was Reviewed</h3>
+<ul>
+<li><strong>Who runs it?</strong> A registered charity, hospital or health centre, or a private company.</li>
+<li><strong>Who is it really for?</strong> Age limits and whether teens are the main audience.</li>
+<li><strong>Cost.</strong> Free, covered by OHIP, or paid out of pocket.</li>
+<li><strong>Getting in.</strong> Drop in, call, book online or wait for a referral.</li>
+<li><strong>Is it current?</strong> Contact details checked against the organization's own site and public directories in December 2026.</li>
+</ul>
+</aside>
+</div></section>
+
+<style>
+.res{background:var(--bg);border-top:1px solid var(--line)}
+.cards{display:grid;gap:28px;margin-top:8px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 40px;scroll-margin-top:80px}
+.card .head{display:flex;gap:14px;align-items:flex-start}
+.dot{flex:none;width:30px;height:30px;border-radius:50%;border:6px solid var(--c);background:var(--card);margin-top:2px}
+.card .kind{font-size:14px;color:var(--muted);margin:6px 0 0}
+.facts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:15px}
+.facts li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:8px}
+.facts b{color:var(--muted);font-weight:400}
+.body h4{font-family:Archivo,sans-serif;font-size:17px;margin:0 0 4px}
+.body p{font-size:16px}
+.sowhat{background:var(--pink);border-radius:12px;padding:14px 18px}
+.sowhat p{margin:0}
+.go{display:inline-block;margin-top:14px;font-weight:700}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="res band" id="resources"><div class="wrap">
+<h2>Five Resources</h2>
+<div class="cards" id="cards"></div>
+</div></section>
+
+
+<style>
+.check .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.check ol{margin:0;padding-left:22px}
+.check li{margin-bottom:12px}
+.flags{border:2px solid var(--acc);border-radius:14px;padding:22px 24px}
+.flags h3{font-size:20px;margin-bottom:12px}
+.flags ul{margin:0;padding-left:20px}
+.flags li{margin-bottom:10px;font-size:16px}
+@media(max-width:760px){.check .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="check band" id="check"><div class="wrap">
+<div>
+<h2>So What Should You Do With This?</h2>
+<p>Here is how to use these five, depending on where you are at.</p>
+<ol>
+<li><strong>You just want to talk to someone who gets it.</strong> Text LGBT YouthLine or Kids Help Phone tonight.</li>
+<li><strong>You want to meet people like you.</strong> Try a Supporting Our Youth group. Bring a friend the first time if that helps.</li>
+<li><strong>Home is tense.</strong> Give a parent or guardian the Toronto Pflag number. It is often easier for them to hear it from another parent than from you.</li>
+<li><strong>You are doing a school project or dealing with bullying at school.</strong> Egale's free guides and toolkits are built for exactly that.</li>
+<li><strong>You are thinking about medical transition.</strong> Start with a family doctor or walk in clinic. At 16 and up, Foria is an option if the cost works for you. At 17 and up, ask your doctor to get you on the CAMH list early, because the wait is long.</li>
+</ol>
+</div>
+<div class="flags">
+<h3>How to Spot a Resource That Is Not Safe</h3>
+<ul>
+<li><strong>It promises to "fix" or change your orientation or gender.</strong> That is conversion therapy, a crime in Canada since 2022, but some groups still offer it under softer names like "healing."</li>
+<li><strong>You cannot tell who runs it.</strong> A real organization lists an address, a phone number and the people behind it. Look for a charity number, hospital or health centre.</li>
+<li><strong>It asks for money or personal details first.</strong> Free support should not need your full name, address or card number to get started.</li>
+<li><strong>It pressures you.</strong> Good support lets you go at your own pace, including deciding not to come back.</li>
+<li><strong>The info is old.</strong> Check for a recent date. Programs and phone numbers change often, including the ones on this site.</li>
+</ul>
+</div>
+</div></section>
+
+</main>
+
+<style>
+.cmp{background:var(--pink);min-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:15px}
+td:first-child{font-weight:700}
+.yes{color:var(--acc);font-weight:700}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.8em;color:var(--muted);font-weight:400}}
+</style>
+<section class="cmp band" id="compare" hidden><div class="wrap">
+<h2>Side by Side</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Resource</th><th>Ages</th><th>Cost</th><th>Wait</th><th>Referral Needed</th><th>Best For</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</div></section>
+
+<style>
+.refl{background:var(--pink);min-height:70vh}
+.rcol{max-width:820px}
+.rhead{margin-bottom:28px}
+.rhead h1{font-size:clamp(38px,5.5vw,56px);margin-bottom:12px}
+.rsub{font-size:17px;color:var(--muted);margin:0}
+.refl .paper{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,48px);max-width:820px}
+.refl .paper p{font-size:17px;line-height:1.7;margin-bottom:18px}
+.refl .paper p:last-child{margin-bottom:0}
+.refl .paper,.refl .paper p,.refl .paper .refs p,.refl .paper .refs h2{font-family:"Times New Roman",Times,serif;font-size:12pt;line-height:2;color:var(--ink)}
+.refl .paper p{text-indent:0.5in;margin-bottom:0;max-width:none}
+.refl .paper .refs h2{font-weight:700;text-align:center;letter-spacing:0;margin-bottom:0}
+.refl .paper .refs p{padding-left:0.5in;text-indent:-0.5in;margin-bottom:0;max-width:none}
+.refl .paper .refs a{color:inherit}
+.refs{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.refs a{color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
+.refs a:hover{color:var(--acc);text-decoration:underline}
+</style>
+<section class="refl band" id="reflection" hidden><div class="wrap rcol">
+<header class="rhead">
+<h1>Critical Reflection</h1>
+<p class="rsub">Pride Path, created by Aynoor Maroufi for Adolescent Development and Health (ED/EDFE 1101)</p>
+</header>
+<div class="paper">
+<p>Pride Path is a website I created to help 2SLGBTQ+ youth in the Greater Toronto Area find the support they need. As we know, adolescence is a key stage in forming one's identity, and this period can be especially challenging and stressful for 2SLGBTQ+ youth. These adolescents often face fear of rejection at home and amongst friends, bullying at school, and a sense of loneliness. Youth often turn to the internet when they have questions they do not feel comfortable asking an adult or discussing with their peers. However, search results often mix helpful organizations with outdated pages and paid services.</p>
+<p>I created this site by finding five reliable resources, while including all relevant information from each organization, including the organization's name, program details, links to their websites, different ways to contact them, and approximate wait times. Beyond gathering information, I was able to critically assess accessibility, efficiency, and possible gaps in each service. Each resource review includes a "Worth Knowing" section that highlights possible barriers, therefore students know exactly what to expect before reaching out. The "Find Your Step" quiz and the side by side comparison chart make the site more interactive for students who may not want to read the entire website from top to bottom.</p>
+<p>The biggest challenge was choosing and checking five resources to include. No organization is perfect. Many services have age limits that leave out younger teens, and details like wait times and program schedules change often. For example, Foria is a private service that may cost money, and the Gender Identity Clinic at the Centre for Addiction and Mental Health (CAMH) only serves youth ages 17 and up. I had to consider whether a resource was still valuable to include, even if it was not accessible to every student. Another challenge was writing in a way that a Grade 9 student could understand, so I tried my best to shorten long resource descriptions to focus on exactly what a young person would need to know.</p>
+<p>This site could be used in a variety of ways. Students could use it privately to figure out where to start. Teachers and guidance counsellors could share the link with a student who needs support, or use the "How to Spot a Resource That Is Not Safe" section in a media literacy lesson. Parents could use it to find family support through Toronto Pflag. Pride Path is made to make getting support less confusing and more possible for everyone involved.</p>
+<div class="refs">
+<h2>References</h2>
+<p>Branje, S., de Moor, E. L., Spitzer, J., &amp; Becht, A. I. (2021). Dynamics of identity development in adolescence: A decade in review. <i>Journal of Research on Adolescence, 31</i>(4), 908-927.</p>
+<p>Busching, R., &amp; Krahé, B. (2020). With a little help from their peers: The impact of classmates on adolescents' development of prosocial behavior. <i>Journal of Youth and Adolescence, 49</i>, 1849-1863.</p>
+<p>Coyne-Beasley, T., Miller, E., &amp; Svetaz, M. V. (2024). Racism, identity-based discrimination, and intersectionality in adolescence. <i>Academic Pediatrics, 24</i>(7S), S152-S160.</p>
+<p>Paradis, A. D., Giaconia, R. M., Reinherz, H. Z., Beardslee, W. R., Ward, K. E., &amp; Fitzmaurice, G. M. (2011). Adolescent family factors promoting healthy adult functioning: A longitudinal community study. <i>Child and Adolescent Mental Health, 16</i>(1), 30-37.</p>
+<p>Robertson, C. (2026, September 21). <i>Lecture 2: The Invention of the Adolescent</i> [Lecture Slides]. ED/EDFE 1101: Adolescent Development and Health, York University.</p>
+<p>Robertson, C. (2026, September 28). <i>Lecture 3: Identity development in adolescence</i> [Lecture Slides]. ED/EDFE 1101: Adolescent Development and Health, York University.</p>
+<p>Robertson, C. (2026, October 5). <i>Lecture 4: Gender role attitudes and gender-based violence in adolescence</i> [Lecture Slides]. ED/EDFE 1101: Adolescent Development and Health, York University.</p>
+<p>Zaman, B. A., &amp; Anderson-Nathe, B. (2021). Toward queer potentialities in child and youth care. <i>International Journal of Child, Youth and Family Studies, 12</i>(3-4), 104-128.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.qv{background:var(--pink);min-height:70vh}
+.qv h1{font-size:clamp(36px,5vw,52px);margin-bottom:10px}
+.qv .intro{font-size:18px;margin-bottom:28px}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px);max-width:820px}
+.prog{display:flex;gap:6px;margin-bottom:18px}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--acc)}
+.qnum{font-size:14px;color:var(--muted);margin:0 0 6px}
+.qbox h2{font-size:clamp(24px,3vw,30px);margin-bottom:20px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.opt{font:inherit;font-size:17px;text-align:left;min-height:56px;padding:14px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--acc)}
+.opt small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.qnav{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.btn.solid{background:var(--acc);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 26px;position:relative}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:8px;border-radius:4px;background:linear-gradient(90deg,#e40303,#ff8c00,#d4a500,#008026,#732982);opacity:.35}
+.st{text-align:center;position:relative;font-size:14px;line-height:1.25;color:var(--muted)}
+.st b{display:block;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;border:6px solid var(--c);background:var(--card);opacity:.35}
+.st.hit{color:var(--ink);font-weight:700}
+.st.hit b{opacity:1;transform:scale(1.25);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}
+.matches{display:grid;gap:14px}
+.match{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.match h3{font-size:20px;margin-bottom:6px}
+.match p{font-size:16px;margin-bottom:8px}
+.match .ct{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.agef{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.agef input{font:inherit;font-size:20px;width:8em;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.agef input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:var(--acc);font-size:15px;margin:10px 0 0}
+.note{background:var(--sky);border-radius:12px;padding:14px 18px;font-size:15px;margin-top:16px}
+.note p{margin:0}
+@media(max-width:520px){.st{font-size:12px}.steps{gap:4px}}
+</style>
+<section class="qv band" id="find-your-step" hidden><div class="wrap">
+<h1>Find Your Step</h1>
+<p class="intro">Answer three quick questions to see which resources on the path fit you best. Nothing you pick is saved or sent anywhere.</p>
+<div class="qbox" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer p{font-size:15px;max-width:none;margin:0}
+</style>
+<footer class="band"><div class="wrap">
+<p style="margin-bottom:10px">Details were checked in December 2026. Programs, hours and wait times change, so confirm with the organization before you go.</p>
+<p>If you are in crisis, call or text 9-8-8, or call 911 in an emergency.</p>
+</div></footer>
+
+<style>
+/* Assignment format: Times New Roman, 12 pt, double spaced across the whole site */
+body,button,input,h1,h2,h3,h4,th,td,nav a,.logo,.opt,.btn,#route text{font-family:"Times New Roman",Times,serif!important;letter-spacing:0!important}
+body{font-size:12pt!important;line-height:2!important}
+p,li,td,th,span,small,b,a,.opt,.st,.facts li,.kind,.hint,.qnum,.err,.rsub,.note p,.match p,.match .ct,.lede,.intro,.about aside li,.flags li,.help li span,.help li strong,nav a.l{font-size:12pt!important;line-height:2!important}
+h1,h2,h3,h4{line-height:1.2!important}
+#route text{font-size:16px!important}
+nav a.l,nav .logo{line-height:1.3!important}
+@media(max-width:760px){nav .wrap{gap:2px 12px!important;padding-block:8px!important}}
+</style>
+<script>
+{
+const R=[
+{id:"egale",short:"Egale Canada",tag:"Resource tool",wait:"No waitlist",cost:"Free",c:"#e40303",
+ name:"Egale Canada",kind:"National 2SLGBTQI charity: education, research and advocacy",
+ ages:"16 and up",waitL:"No waitlist. Resources are all readily available on their website.",ref:"No",best:"Learning, school projects, GSAs, speaking up",
+ contact:"120 Carleton St, Suite 217, Toronto, ON. Phone: 416-964-7887. Email: info@egale.ca.",url:"https://egale.ca",
+ what:"Egale is Canada's leading organization for 2SLGBTQI people ages 16 and up. An online resource centre full of free information, research and workshops about 2SLGBTQI rights. Their Rainbow Action Hub includes information and tools on how to deal with 2SLGBTQ+ hate. Egale works to make Canada a safer place for people of all genders, offering respectful, gender affirming care to trans and gender diverse people.",
+ why:"If you are dealing with homophobia or transphobia at school, Egale gives you language and evidence. Its toolkits are written for students and teachers, so they are a strong starting point if you want to start pushing for change, or show an adult that the problem is real and documented.",
+ catch:"Egale is mostly about education and advocacy, not one on one emotional support. Its direct services for youth, such as counselling and housing, were moved to a separate organization called Friends of Ruby in 2019. If what you need is a person to talk to, Egale will point you somewhere else.",
+ so:"Best when you want to understand an issue or change something around you, not when you need support for yourself tonight."},
+{id:"pflag",short:"Toronto Pflag",pre:"Daily, 9am to 9pm",wait:"No waitlist",cost:"Free",c:"#ff8c00",
+ name:"Toronto Pflag",kind:"Volunteer peer support for families and 2SLGBTQ+ people",
+ ages:"Families of any age, and youth",waitL:"None. Phone line is open from 9am to 9pm daily.",ref:"No",best:"Parents and families, coming out",
+ contact:"Support Line: 416-406-6378. Email: office@torontopflag.org",url:"https://www.torontopflag.org",
+ what:"Toronto Pflag has supported families for more than 50 years. Volunteers, many being parents of 2SLGBTQ+ youth themselves, answer a support line every day and run monthly support meetings, available both online and in person. They also offer support to people who are thinking about coming out to their families.",
+ why:"Pflag gives parents somewhere to take their questions and worries that is not you. A parent who is confused or upset often listens better to another parent who has been through it. Youth may join support meetings to hear from people who were once in the same place or to share their feelings and concerns about coming out.",
+ catch:"The support is from trained volunteers, not counsellors or therapists, and the main audience is from other parents. Some people may find that a little awkward.",
+ so:"Useful when the hardest part is your family, not your identity."},
+{id:"soy",short:"Supporting Our Youth",pre:"Drop in",wait:"No waitlist",cost:"Free",c:"#d4a500",
+ name:"Supporting Our Youth (SOY), Sherbourne Health",kind:"Free groups, mentorship and wellness support for youth 29 and under",
+ ages:"29 and under",waitL:"None for groups, check times first",ref:"No",best:"Community, friendship, mentorship",
+ contact:"333 Sherbourne St, Toronto, Ontario. Phone: 416-324-4180. Email: communityprograms@sherbourne.on.ca",url:"https://sherbourne.on.ca/supporting-our-youth-soy/",
+ what:"Supporting Our Youth (SOY) is a free program at Sherbourne Health in Toronto for 2SLGBTQ+ youth ages 29 and under. SOY offers mentors and help finding health care, housing and school supports and also runs free weekly groups: Trans Fusion Crew for trans and genderqueer youth on Tuesdays, Black Queer Youth on Wednesdays, Wellness Mornings with breakfast on Thursdays/Fridays, and SOY JOY on Mondays, a drop in where youth can build coping and life skills while making new friends. This program also provides a 12 week \"Neuroqueer\" program that offers learning and socialization for neurodivergent 2SLGBTQ+ youth from ages 18 to 29.",
+ why:"SOY is one of the few places in the GTA where you can just show up and be around other queer and trans young people. Adults are nearby who can help with bigger problems, and every group gives out food and TTC tokens to anyone who needs them.",
+ catch:"It is downtown at Sherbourne and Carlton, which can be a long trip depending on where in the GTA you live. Walking into a group of strangers can also feel like a big step. Group times change, so call or check the website before you make the trip.",
+ so:"The best option here for finding your people, as long as you can get downtown."},
+{id:"foria",short:"Foria Clinic",pre:"Wait time:",wait:"6 to 8 weeks",cost:"Check first",c:"#008026",
+ name:"Foria Gender Affirming Clinic",kind:"Virtual gender affirming health care",
+ ages:"16 and up",waitL:"Appointments are typically available within six to eight weeks.",ref:"No",best:"Hormones and gender affirming care without a years long wait",
+ contact:"Phone: 647-494-4107. Email: support@foriaclinic.com",url:"https://foriaclinic.com",
+ what:"Foria Clinic is a virtual, gender affirming healthcare provider specializing in hormone therapy, surgery support, mental health care, and voice training for trans and gender diverse people in Ontario and Alberta. Aiming to create safe, accessible, and affirming care for community members ages 16+ who may not have easy access to supportive health services elsewhere.",
+ why:"Wait times are one of the biggest barriers to gender affirming care, and long waits are hard on mental health. Foria usually sees new patients within weeks instead of months or years, and because it is virtual, it works whether you live downtown or in a small town.",
+ catch:"Foria is a private service, not a public hospital. It started in Ontario as a pay per visit clinic because its nurse practitioners cannot bill OHIP. It is now testing an option where a first in person visit with a doctor leads to OHIP covered care, but you should always ask what you will pay before you book. If you are under 18, also ask how they handle consent and whether a parent needs to be involved.",
+ so:"A faster route to care, but a private one. Ask about cost first."},
+{id:"camh",short:"Gender Identity Clinic at CAMH",lines:["Gender Identity","Clinic at CAMH"],pre:"Wait time:",wait:"About 8 months",cost:"Free",c:"#732982",
+ name:"Gender Identity Clinic, Centre for Addiction and Mental Health (CAMH)",kind:"Hospital clinic for adults exploring gender identity",
+ ages:"17 and up",waitL:"Around 8 months.",ref:"Yes, from a doctor or nurse practitioner",best:"Assessments and referrals for transition related surgery",
+ contact:"60 White Squirrel Way, Toronto, ON. Phone: 416-535-8501.",url:"https://www.camh.ca/en/your-care/programs-and-services/gender-identity-clinic-adult",
+ what:"The Adult Gender Identity Clinic is for individuals 17+, offering consultations and support to those who wish to explore issues related to their gender identity. This may include any degree of transgender expression, mental health, and support/referrals for transition related surgeries. The clinic also helps family doctors across Ontario support their patients who are transitioning. Referral is required by a licensed physician or nurse practitioner.",
+ why:"This clinic offers specialist, hospital level care that is completely covered by OHIP. For some surgeries, a formal assessment is part of getting OHIP approval, and this clinic has years of experience doing that.",
+ catch:"This clinic is for ages 17 and up, so most high school students are too young to access it. While there are no costs for this program, you will need a referral from a doctor or nurse practitioner, and the wait is around eight months.",
+ so:"If you will need it later, get the referral in early."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+document.getElementById("cards").innerHTML=R.map(r=>`<article class="card" id="${r.id}" style="--c:${r.c}">
+<div><div class="head"><span class="dot" aria-hidden="true"></span><div><h3>${esc(r.name)}</h3><p class="kind">${esc(r.kind)}</p></div></div>
+<ul class="facts"><li><b>Ages</b><span>${esc(r.ages)}</span></li><li><b>Cost</b><span>${esc(r.cost==="Check first"?"Varies, ask before booking":r.cost)}</span></li><li><b>Wait</b><span>${esc(r.waitL)}</span></li><li><b>Contact</b><span>${esc(r.contact)}</span></li></ul>
+<a class="go" href="${r.url}">Visit ${esc(r.short)}</a></div>
+<div class="body"><h4>What It Is</h4><p>${esc(r.what)}</p><h4>Why It Might Help You</h4><p>${esc(r.why)}</p><h4>Worth Knowing</h4><p>${esc(r.catch)}</p><div class="sowhat"><p>${esc(r.so)}</p></div></div>
+</article>`).join("");
+
+document.getElementById("rows").innerHTML=R.map(r=>`<tr><td>${esc(r.short)}</td><td>${esc(r.ages)}</td><td>${esc(r.cost==="Check first"?"Varies":r.cost)}</td><td>${esc(r.wait)}</td><td${r.ref==="No"?"":' class="yes"'}>${esc(r.ref==="No"?"No":"Yes")}</td><td>${esc(r.best)}</td></tr>`).join("");
+for(const c of document.querySelectorAll(".stack td")){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest("table").rows[0].cells[i].textContent}
+
+const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+const box=document.getElementById("route");box.appendChild(s);
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const ink=getComputedStyle(document.body).color;
+ let o="";const n=R.length;
+ if(W>=520){
+  const y=Math.round(H*.36),m=Math.max(60,W*.08),step=(W-2*m)/(n-1);
+  o+=`<text x="${m-28}" y="${y-50}" font-size="14" fill="currentColor" opacity=".75">Easiest to Reach</text>`;
+  o+=`<text x="${W-m+28}" y="${y-50}" font-size="14" text-anchor="end" fill="currentColor" opacity=".75">Most Steps to Access</text>`;
+  o+=`<line x1="${m-40}" y1="${y}" x2="${m}" y2="${y}" stroke="${R[0].c}" stroke-width="14" stroke-linecap="round"/>`;
+  for(let i=0;i<n-1;i++){o+=`<line x1="${m+i*step}" y1="${y}" x2="${m+(i+1)*step}" y2="${y}" stroke="${R[i+1].c}" stroke-width="14"/>`}
+  o+=`<path d="M${W-m} ${y}h30" stroke="${R[n-1].c}" stroke-width="14" stroke-linecap="round"/><path d="M${W-m+34} ${y-12}l14 12l-14 12" fill="none" stroke="${R[n-1].c}" stroke-width="5" stroke-linejoin="round"/>`;
+  R.forEach((r,i)=>{const x=m+i*step;
+   const nm=r.lines?r.lines:step<200?(r.short==="Supporting Our Youth"?["Supporting","Our Youth"]:r.short.split(" ").length>1?[r.short.slice(0,r.short.indexOf(" ")),r.short.slice(r.short.indexOf(" ")+1)]:[r.short]):[r.short];
+   const ty=y+48+(nm.length-1)*20;const t1=r.tag?ty+21:ty;const t2=r.pre?t1+21:t1;
+   o+=`<a href="#${r.id}" aria-label="${esc(r.name)}"><circle cx="${x}" cy="${y}" r="17" fill="var(--card)" stroke="${r.c}" stroke-width="7"/>
+   ${nm.map((t,j)=>`<text x="${x}" y="${y+48+j*20}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="currentColor">${esc(t)}</text>`).join("")}
+   ${r.tag?`<text x="${x}" y="${ty+24}" text-anchor="middle" font-size="14" font-style="italic" fill="currentColor">${esc(r.tag)}</text>`:""}
+   ${r.pre?`<text x="${x}" y="${t1+24}" text-anchor="middle" font-size="14" fill="currentColor">${esc(r.pre)}</text>`:""}<text x="${x}" y="${t2+24}" text-anchor="middle" font-size="14" fill="currentColor">${esc(r.wait)}</text>
+   <text x="${x}" y="${t2+45}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">${esc(r.cost)}</text></a>`});
+ }else{
+  const x=38,t=40,b=H-40,step=(b-t)/(n-1);
+  o+=`<line x1="${x}" y1="${t-24}" x2="${x}" y2="${t}" stroke="${R[0].c}" stroke-width="12" stroke-linecap="round"/>`;
+  for(let i=0;i<n-1;i++){o+=`<line x1="${x}" y1="${t+i*step}" x2="${x}" y2="${t+(i+1)*step}" stroke="${R[i+1].c}" stroke-width="12"/>`}
+  R.forEach((r,i)=>{const y=t+i*step;
+   o+=`<a href="#${r.id}" aria-label="${esc(r.name)}"><circle cx="${x}" cy="${y}" r="15" fill="var(--card)" stroke="${r.c}" stroke-width="6"/>
+   <text x="${x+32}" y="${y-4}" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="currentColor">${esc(r.short)}</text>
+   <text x="${x+32}" y="${y+17}" font-size="14" fill="currentColor">${r.pre?esc(r.pre)+(r.pre.endsWith(":")?" ":" · "):""}${esc(r.wait)} · ${esc(r.cost)}</text>${r.tag?`<text x="${x+32}" y="${y+36}" font-size="14" font-style="italic" fill="currentColor">${esc(r.tag)}</text>`:""}</a>`});
+ }
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.style.color=ink;s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);draw();
+
+const Q=[
+{k:"age",q:"How old are you?",o:[["u16","Under 16"],["16","16"],["17","17 to 29"]]},
+{k:"need",q:"What do you need right now?",o:[["talk","Someone to talk to","Support and a listening ear"],["community","Community","Meeting other 2SLGBTQ+ youth"],["family","Help with family","Coming out or tension at home"],["health","Health care","Gender affirming care or medical support"],["school","Info for school","Projects, bullying or speaking up"]]},
+{k:"cost",q:"Does cost matter?",o:[["free","Free only","I can't pay for anything"],["pay","I can pay if needed","Cost is not a deal breaker"]]}
+];
+const WHY={
+egale:"Free online guides and toolkits on 2SLGBTQI rights, antihate information and how to make school safer.",
+pflag:"A support line open every day from 9am to 9pm, plus support meetings. Great for coming out and for parents who need help understanding.",
+soy:"Free drop in groups with food and TTC tokens, mentors, and staff who can connect you with health care and other supports.",
+foria:"Virtual gender affirming care, usually within 6 to 8 weeks, for ages 16 and up. Ask about cost before booking.",
+camh:"Free hospital clinic for ages 17 and up. You need a doctor's referral and the wait is about 8 months, so get on the list early."};
+let A={},qi=0;
+const pick=()=>{
+ const m=[];let note="";
+ if(A.n>29)note="";
+ if(A.need==="talk"){m.push("pflag","soy");note="If you need to talk to someone tonight, text LGBT YouthLine at 647-694-4275 or call or text 9-8-8 any time."}
+ if(A.need==="community")m.push("soy");
+ if(A.need==="family")m.push("pflag");
+ if(A.need==="school")m.push("egale");
+ if(A.need==="health"){
+  if(A.age==="u16"){m.push("soy");note="Foria starts at 16 and the CAMH clinic starts at 17. For now, SOY can connect you with health care, and a family doctor or walk in clinic is a good first step."}
+  else{
+   if(A.cost==="pay"||A.age==="16")m.push("foria");
+   if(A.age==="17")m.push("camh");
+   m.push("soy");
+   if(A.cost==="free"&&m.includes("foria"))note="Foria can cost money in Ontario. Ask them about their OHIP covered option before you book.";
+   if(A.cost==="free"&&A.age==="17")note="The CAMH clinic is free but has a long wait. A family doctor or walk in clinic can send the referral.";
+  }
+ }
+ if(A.n>29&&m.includes("soy")){m.splice(m.indexOf("soy"),1);note=(note?note+" ":"")+"Supporting Our Youth is for ages 29 and under, so it is not listed for you."}
+ if(!m.length)m.push("pflag");
+ return{m,note};
+};
+const qb=document.getElementById("qbox");
+const render=()=>{
+ if(qi<Q.length){
+  const q=Q[qi];
+  qb.innerHTML=`<div class="prog">${Q.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("")}</div>
+  <p class="qnum">Question ${qi+1} of ${Q.length}</p><h2>${esc(q.q)}</h2>
+  <div class="opts">${q.o.map(o=>`<button class="opt" type="button" data-v="${o[0]}">${esc(o[1])}${o[2]?`<small>${esc(o[2])}</small>`:""}</button>`).join("")}</div>
+  ${qi>0?`<div class="qnav"><button class="btn" type="button" id="qback">Back</button></div>`:""}`;
+ }else{
+  const {m,note}=pick();
+  qb.innerHTML=`<div class="prog">${Q.map(()=>`<i class="on"></i>`).join("")}</div>
+  <h2>Your Steps on the Path</h2>
+  <div class="steps">${R.map(r=>`<div class="st${m.includes(r.id)?" hit":""}" style="--c:${r.c}"><b></b>${esc(r.short)}</div>`).join("")}</div>
+  <div class="matches">${m.map(id=>{const r=R.find(x=>x.id===id);return `<div class="match" style="--c:${r.c}"><h3>${esc(r.short)}</h3><p>${esc(WHY[id])}</p><p class="ct">${esc(r.contact)}</p><a href="#${r.id}">Read the full review</a></div>`}).join("")}</div>
+  ${note?`<div class="note"><p>${esc(note)}</p></div>`:""}
+  <div class="qnav"><button class="btn solid" type="button" id="qagain">Start over</button><a class="btn" href="#resources" style="text-decoration:none;display:inline-flex;align-items:center">See all five resources</a></div>`;
+ }
+};
+qb.addEventListener("click",e=>{
+ const o=e.target.closest(".opt");
+ if(o){const k=Q[qi].k,v=o.dataset.v;if(k==="age"){A.n={u16:15,"16":16,"17":17,"30":30}[v];A.age=v==="30"?"17":v}else A[k]=v;qi++;render();qb.scrollIntoView({block:"nearest"});return}
+ if(e.target.id==="qback"){qi--;render();return}
+ if(e.target.id==="qagain"){A={};qi=0;render()}
+});
+render();
+const home=document.getElementById("home"),views=["find-your-step","compare","reflection"].map(id=>document.getElementById(id));
+const route=()=>{
+ const h=location.hash.slice(1),v=views.find(x=>x.id===h);
+ views.forEach(x=>x.hidden=x!==v);
+ if(v){home.hidden=true;window.scrollTo(0,0);setTimeout(()=>window.scrollTo(0,0),50)}
+ else{home.hidden=false;if(h){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}}
+};
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
